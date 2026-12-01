@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netease2spotify"
+version = "1.0.0"
+description = "Migrate NetEase Cloud Music playlists and Liked Songs to Spotify"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "netease2spotify contributors" }]
+keywords = ["netease", "netease-cloud-music", "spotify", "playlist", "migration"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+client = ["cryptography>=41"]
+qr = ["qrcode>=7.4"]
+all = ["cryptography>=41", "qrcode>=7.4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+n2s = "n2s.__main__:main"
+netease2spotify = "n2s.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/<you>/netease2spotify"
+Issues = "https://github.com/<you>/netease2spotify/issues"
+
+[tool.setuptools.packages.find]
+include = ["n2s*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

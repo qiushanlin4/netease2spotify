@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local run state: credentials, exported library, match cache
+_state/
+state/
+*.local.json
+credentials.json
+spotify_token.json
+*.log

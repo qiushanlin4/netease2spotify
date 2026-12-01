@@ -1,0 +1,6 @@
+# --from-client: AES-GCM decryption of the NetEase client cookie store.
+# Without it, fall back to --cookie or --qr.
+cryptography>=41
+
+# --qr: render the login QR code in the terminal instead of a bare URL.
+qrcode>=7.4
