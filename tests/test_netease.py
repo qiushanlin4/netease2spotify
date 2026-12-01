@@ -218,3 +218,15 @@ def test_client_retries_rate_limit_code():
     client = NeteaseClient(session, retries=3, backoff=0.0, rate_limit_sleep=0.0)
     assert client.songs([1])[1].name == "x"
     assert session.calls == 2
+
+
+def test_export_removes_stale_file_after_rename(tmp_path):
+    """Renaming a playlist changes the on-disk filename; the old one must go."""
+    paths = Paths(tmp_path)
+    export_all(build_client(), 42, paths)
+    stale = next(paths.export_dir.glob("1_*.json"))
+    stale.rename(paths.export_dir / "1_old name.json")
+
+    export_all(build_client(), 42, paths)
+    assert not (paths.export_dir / "1_old name.json").exists()
+    assert len(list(paths.export_dir.glob("*.json"))) == 2

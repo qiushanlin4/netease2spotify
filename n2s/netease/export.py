@@ -29,6 +29,14 @@ def _existing_file(paths: Paths, playlist: Playlist) -> Path | None:
     return hits[0] if hits else None
 
 
+def _stale_file(paths: Paths, playlist: Playlist, expected: Path) -> Path | None:
+    """An older export of the same playlist under a different filename."""
+    for candidate in sorted(paths.export_dir.glob(f"{playlist.id}_*.json")):
+        if candidate != expected:
+            return candidate
+    return None
+
+
 def _export_one(client: NeteaseClient, playlist: Playlist, paths: Paths,
                 skip_empty: bool) -> ExportEntry:
     tracks = client.playlist_tracks(playlist.id)
@@ -37,6 +45,11 @@ def _export_one(client: NeteaseClient, playlist: Playlist, paths: Paths,
         return ExportEntry(playlist.id, playlist.name, 0, None, playlist.is_liked)
 
     target = paths.export_dir / f"{playlist.id}_{safe_filename(playlist.name)}.json"
+    # A renamed playlist would otherwise leave the old file behind, so the
+    # directory grows a stale twin that no index entry points at.
+    stale = _stale_file(paths, playlist, target)
+    if stale is not None:
+        stale.unlink(missing_ok=True)
     write_json(target, {
         "id": playlist.id,
         "name": playlist.name,
