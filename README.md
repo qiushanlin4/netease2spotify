@@ -1,5 +1,6 @@
 # netease2spotify
 
+[![ci](https://github.com/qiushanlin4/netease2spotify/actions/workflows/ci.yml/badge.svg)](https://github.com/qiushanlin4/netease2spotify/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![deps](https://img.shields.io/badge/runtime%20deps-requests%20only-brightgreen)](requirements.txt)
