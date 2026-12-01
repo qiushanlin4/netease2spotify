@@ -12,8 +12,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # python 3.9 is our floor but the newest ubuntu image no longer ships
+        # it, so it is pinned to ubuntu-22.04 below.
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.9", "3.12"]
+        python: ["3.10", "3.12"]
+        include:
+          - os: ubuntu-22.04
+            python: "3.9"
+          - os: windows-latest
+            python: "3.9"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
