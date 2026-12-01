@@ -1,12 +1,15 @@
 # netease2spotify
 
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![deps](https://img.shields.io/badge/runtime%20deps-requests%20only-brightgreen)](requirements.txt)
+
 把**网易云音乐**的歌单和「我喜欢的音乐」搬到 **Spotify**，可断点续跑、可重跑、可复现。
 
 在 8053 首歌 / 36 个歌单 / 1154 首红心的真实账号上跑通过：歌单命中 87%、红心命中 90%。
 
-```
-谁爱用谁用，命令行一行：
-python -m n2s all --from-client
+```bash
+python -m n2s all --from-client      # 导出 → 匹配 → 导入 → 出报告
 ```
 
 ---
@@ -22,7 +25,7 @@ python -m n2s all --from-client
 ## 快速开始
 
 ```bash
-git clone https://github.com/<you>/netease2spotify.git
+git clone https://github.com/qiushanlin4/netease2spotify.git
 cd netease2spotify
 pip install -r requirements.txt
 
@@ -150,10 +153,10 @@ covers.txt           同名不同歌手，被刻意跳过的曲目
 
 | 命令 | 作用 |
 |---|---|
-| `whoami` | 打印账号、歌单数、曲目总数 |
+| `whoami` | 打印账号、歌单数、曲目总数；`--no-save-cookies` 不落盘凭证 |
 | `export` | 抓歌单到 JSON；`--csv` / `--txt` 额外导出 TuneMyMusic 能吃的格式 |
 | `match` | 逐首在 Spotify 搜索并缓存；`--limit N` 只跑前 N 首（冒烟用） |
-| `import` | 建歌单 / 塞曲目 / 红心入库；`--only ID...` 只处理指定歌单，`--force` 重导 |
+| `import` | 建歌单 / 塞曲目 / 红心入库；`--only ID...` 只处理指定歌单，`--force` 重导，`--no-liked` 跳过红心，`--description` / `--public` 控制新歌单属性 |
 | `all` | export + match + import + report |
 | `report` | 只重写报告 |
 | `verify` | 抽 `--sample N` 首核对是否真的在库里 |

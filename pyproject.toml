@@ -30,8 +30,8 @@ n2s = "n2s.__main__:main"
 netease2spotify = "n2s.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/<you>/netease2spotify"
-Issues = "https://github.com/<you>/netease2spotify/issues"
+Homepage = "https://github.com/qiushanlin4/netease2spotify"
+Issues = "https://github.com/qiushanlin4/netease2spotify/issues"
 
 [tool.setuptools.packages.find]
 include = ["n2s*"]
